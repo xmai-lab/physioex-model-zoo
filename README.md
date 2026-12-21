@@ -14,7 +14,7 @@ downloaded from the Hugging Face Hub on first use.
 
 > Status: `1.0.0`. The registry lists the published members (`src/physioex_zoo/registry/members.yaml`).
 > The weights repo `xmai-lab/physioex-zoo` is public under the MIT licence and downloads
-> anonymously (licence review in `reports/licence_review.md`).
+> anonymously.
 
 ## Install
 
@@ -66,7 +66,7 @@ Command line: `physioex-zoo --version`.
 
 ## Documentation
 
-Docs with the model cards, the grid and the data licences: <https://xmai-lab.github.io/physioex-model-zoo/>.
+Docs with the model cards, the grid and the data: <https://xmai-lab.github.io/physioex-model-zoo/>.
 physioex itself: <https://guidogagl.github.io/physioex/>. Build locally with
 `uv run --group docs sphinx-build -W -b html docs docs/_build/html`.
 

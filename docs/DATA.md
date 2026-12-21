@@ -17,6 +17,15 @@ numbers only.
 Users who want to retrain or evaluate a member must obtain these datasets themselves under the same
 agreements.
 
+The weights contain no data from either dataset. A publication that uses them must cite the training
+dataset:
+
+- MASS: O'Reilly C., Gosselin N., Carrier J., Nielsen T. (2014). Montreal Archive of Sleep Studies: an
+  open-access resource for instrument benchmarking and exploratory research. *J Sleep Res* 23(6):628-35.
+- SHHS: Quan S.F. et al. (1997). The Sleep Heart Health Study: design, rationale, and methods. *Sleep*
+  20(12):1077-85; and Zhang G.Q. et al. (2018). The National Sleep Research Resource: towards a sleep data
+  commons. *JAMIA* 25(10):1351-8. Acknowledge the NSRR grants as the NSRR asks.
+
 ## 3. Preprocessing and cache layout
 
 Raw recordings are converted to the physioex cache (layout v2). The layout, the channel selection and the

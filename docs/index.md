@@ -50,7 +50,6 @@ parity
 :maxdepth: 1
 :caption: Reference
 
-licences
 DATA
 api
 changelog

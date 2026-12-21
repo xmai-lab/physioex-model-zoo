@@ -122,7 +122,7 @@ def _from_pretrained(member: str, device: str = "cpu", **kw):
     return from_pretrained(member, device=device, **kw)
 
 
-#: Licence of the published member weights (reports/licence_review.md, decision 2026-12-21).
+#: Licence of the published member weights.
 WEIGHTS_LICENSE = "MIT"
 
 

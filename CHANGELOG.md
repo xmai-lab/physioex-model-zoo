@@ -19,5 +19,4 @@ First release.
 - Depends on `physioex>=2.2,<3` (PyPI).
 - Training recipes on physioex's step engine (C5): `physioex_zoo.recipes` (S1, S2, S3,
   whole-night) and `physioex-zoo train` / `physioex-zoo eval`.
-- Documentation site with generated model cards, the grid, data licences and the API reference.
-- Licence review of the training data (`reports/licence_review.md`).
+- Documentation site with generated model cards, the grid and the API reference.
