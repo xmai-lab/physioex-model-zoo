@@ -194,8 +194,8 @@ def card(member: str, rec: dict, revision: str, hf_repo: str) -> str:
         "## Data and attribution",
         "",
         "Trained on data used under the terms of its provider; the weights are published under "
-        "the MIT licence (see {doc}`../licences`). Users of these weights must cite the training "
-        "and evaluation datasets as listed there.",
+        "the MIT licence and contain no data from the training set. Users of these weights must "
+        "cite the training dataset (see {doc}`../DATA`).",
         "",
     ]
     return "\n".join(lines)

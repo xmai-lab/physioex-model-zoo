@@ -45,4 +45,4 @@ Aggregate values over all nights of each cohort. Results on the Alzheimer, Parki
 
 ## Data and attribution
 
-Trained on data used under the terms of its provider; the weights are published under the MIT licence (see {doc}`../licences`). Users of these weights must cite the training and evaluation datasets as listed there.
+Trained on data used under the terms of its provider; the weights are published under the MIT licence and contain no data from the training set. Users of these weights must cite the training dataset (see {doc}`../DATA`).

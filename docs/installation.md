@@ -14,6 +14,6 @@ uv run pytest -q
 ```
 
 Weights and split files live in the public Hugging Face repo `xmai-lab/physioex-zoo`
-(MIT, see {doc}`licences`). They download anonymously on first use; no login is needed.
+(MIT licence). They download anonymously on first use; no login is needed.
 
 Optional extras: `physioex-zoo[foundation]` (foundation encoders, see {doc}`foundation`).
