@@ -1,0 +1,36 @@
+# data and results stay on the cluster
+data/
+outputs/
+runs/
+mlruns/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# notebooks
+.ipynb_checkpoints/
+
+# secrets and local config
+.env
+*.key
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# docs
+docs/_build/

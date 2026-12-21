@@ -1,0 +1,581 @@
+# Published members of the zoo (HF repo xmai-lab/physioex-zoo), one entry per <trainset>/<epoch>-<seq>-s<seed>.
+# Written by scripts/make_members.py from the run.json files of the staged upload
+# (S3_F config + branch configs);
+# checked against them with --check (aggregate in tests/data/members_check.json).
+# model: kwargs of MultiChannelNet (points, hook) and of each ZooChannel branch
+# (epoch, seq, dropout), branches in the order of `modalities`.
+# The published S3_F state_dict loads with strict=True into registry.build(name).
+hf_repo: xmai-lab/physioex-zoo
+members:
+  mass/lstm-gru-s42:
+    trainset: mass
+    epoch: lstm
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-gru-s42
+  mass/lstm-mamba-s42:
+    trainset: mass
+    epoch: lstm
+    seq: mamba
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-mamba-s42
+  mass/lstm-mlstm-s42:
+    trainset: mass
+    epoch: lstm
+    seq: mlstm
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-mlstm-s42
+  mass/lstm-s4d-s42:
+    trainset: mass
+    epoch: lstm
+    seq: s4d
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-s4d-s42
+  mass/lstm-slstm-s42:
+    trainset: mass
+    epoch: lstm
+    seq: slstm
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-slstm-s42
+  mass/lstm-tcn-s42:
+    trainset: mass
+    epoch: lstm
+    seq: tcn
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-tcn-s42
+  mass/lstm-tf-s42:
+    trainset: mass
+    epoch: lstm
+    seq: tf
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/lstm-tf-s42
+  mass/mamba-gru-s42:
+    trainset: mass
+    epoch: mamba
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/mamba-gru-s42
+  mass/mamba-mamba-s42:
+    trainset: mass
+    epoch: mamba
+    seq: mamba
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/mamba-mamba-s42
+  mass/mlstm-gru-s42:
+    trainset: mass
+    epoch: mlstm
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/mlstm-gru-s42
+  mass/mlstm-mlstm-s42:
+    trainset: mass
+    epoch: mlstm
+    seq: mlstm
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/mlstm-mlstm-s42
+  mass/patch-gru-s42:
+    trainset: mass
+    epoch: patch
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/patch-gru-s42
+  mass/patchbp-gru-s42:
+    trainset: mass
+    epoch: patchbp
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/patchbp-gru-s42
+  mass/rawcnn-gru-s42:
+    trainset: mass
+    epoch: rawcnn
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/rawcnn-gru-s42
+  mass/rawcnn-tcn-s42:
+    trainset: mass
+    epoch: rawcnn
+    seq: tcn
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/rawcnn-tcn-s42
+  mass/rawcnnbp-gru-s42:
+    trainset: mass
+    epoch: rawcnnbp
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/rawcnnbp-gru-s42
+  mass/s4d-gru-s42:
+    trainset: mass
+    epoch: s4d
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/s4d-gru-s42
+  mass/s4d-s4d-s42:
+    trainset: mass
+    epoch: s4d
+    seq: s4d
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/s4d-s4d-s42
+  mass/s4d-tf-s42:
+    trainset: mass
+    epoch: s4d
+    seq: tf
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/s4d-tf-s42
+  mass/slstm-gru-s42:
+    trainset: mass
+    epoch: slstm
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/slstm-gru-s42
+  mass/slstm-tf-s42:
+    trainset: mass
+    epoch: slstm
+    seq: tf
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/slstm-tf-s42
+  mass/tf-gru-s42:
+    trainset: mass
+    epoch: tf
+    seq: gru
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/tf-gru-s42
+  mass/tf-tf-s42:
+    trainset: mass
+    epoch: tf
+    seq: tf
+    seed: 42
+    seq_len: 20
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.0
+    hf_path: mass/tf-tf-s42
+  shhs/lstm-gru-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-gru-s42
+  shhs/lstm-mamba-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: mamba
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-mamba-s42
+  shhs/lstm-mlstm-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: mlstm
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-mlstm-s42
+  shhs/lstm-s4d-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: s4d
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-s4d-s42
+  shhs/lstm-slstm-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: slstm
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-slstm-s42
+  shhs/lstm-tcn-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: tcn
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-tcn-s42
+  shhs/lstm-tf-s42:
+    trainset: shhs
+    epoch: lstm
+    seq: tf
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/lstm-tf-s42
+  shhs/mamba-gru-s42:
+    trainset: shhs
+    epoch: mamba
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/mamba-gru-s42
+  shhs/mamba-mamba-s42:
+    trainset: shhs
+    epoch: mamba
+    seq: mamba
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/mamba-mamba-s42
+  shhs/mlstm-gru-s42:
+    trainset: shhs
+    epoch: mlstm
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/mlstm-gru-s42
+  shhs/mlstm-mlstm-s42:
+    trainset: shhs
+    epoch: mlstm
+    seq: mlstm
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/mlstm-mlstm-s42
+  shhs/patch-gru-s42:
+    trainset: shhs
+    epoch: patch
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/patch-gru-s42
+  shhs/rawcnn-gru-s42:
+    trainset: shhs
+    epoch: rawcnn
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/rawcnn-gru-s42
+  shhs/rawcnn-tcn-s42:
+    trainset: shhs
+    epoch: rawcnn
+    seq: tcn
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/rawcnn-tcn-s42
+  shhs/s4d-gru-s42:
+    trainset: shhs
+    epoch: s4d
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/s4d-gru-s42
+  shhs/s4d-s4d-s42:
+    trainset: shhs
+    epoch: s4d
+    seq: s4d
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/s4d-s4d-s42
+  shhs/s4d-tf-s42:
+    trainset: shhs
+    epoch: s4d
+    seq: tf
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/s4d-tf-s42
+  shhs/slstm-gru-s42:
+    trainset: shhs
+    epoch: slstm
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/slstm-gru-s42
+  shhs/slstm-tf-s42:
+    trainset: shhs
+    epoch: slstm
+    seq: tf
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/slstm-tf-s42
+  shhs/tf-gru-s42:
+    trainset: shhs
+    epoch: tf
+    seq: gru
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/tf-gru-s42
+  shhs/tf-tf-s42:
+    trainset: shhs
+    epoch: tf
+    seq: tf
+    seed: 42
+    seq_len: 21
+    stages: [EEG, EOG, EMG, S2_F, S3_F]
+    modalities: [EEG, EOG, EMG]
+    model:
+      points: [F]
+      hook: identity
+      dropout: 0.1
+    hf_path: shhs/tf-tf-s42

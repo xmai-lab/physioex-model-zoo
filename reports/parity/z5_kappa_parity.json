@@ -1,0 +1,1347 @@
+{
+  "issue": "xmai-lab/physioex-model-zoo#12",
+  "protocol": "voting_eval, L = seq_len offsets, logits averaged per epoch, all modalities, fused head",
+  "data": "cache v2 clean profile, physioex_zoo.evaluate.load_multinight (v1 multimodal semantics)",
+  "reference": "published test kappa of each member (final.test of its training run; equal to the pooled in-domain evaluation in xmai-lab/physioex-zoo)",
+  "gate": "|delta_kappa| <= 0.002",
+  "commit": "a93d2ba",
+  "n_members": 44,
+  "n_pass": 44,
+  "max_abs_delta_kappa": 3.804804705742626e-07,
+  "worst_member": "shhs/lstm-tcn-s42",
+  "complete": true,
+  "batched_recheck": [
+    {
+      "member": "mass/lstm-gru-s42",
+      "bs": 512,
+      "kappa": 0.8203717960348835,
+      "kappa_unbatched": 0.8203717960348835,
+      "identical": true
+    }
+  ],
+  "spot_check_outside_gate": [
+    {
+      "member": "mass/lstm-gru-s42",
+      "cohort": "ccshs",
+      "error": null,
+      "nights_published": 300,
+      "nights_v2": 504,
+      "delta_kappa": 0.0005476496859923019,
+      "delta_n_epochs": 227077,
+      "kappa_published": 0.7775129516935151,
+      "kappa_v2": 0.7780606013795074
+    },
+    {
+      "member": "mass/lstm-gru-s42",
+      "cohort": "dcsm",
+      "error": null,
+      "nights_published": 255,
+      "nights_v2": 255,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.6948176785843824,
+      "kappa_v2": 0.6948176785843824
+    },
+    {
+      "member": "mass/lstm-gru-s42",
+      "cohort": "dreams",
+      "error": null,
+      "nights_published": 18,
+      "nights_v2": 18,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5664155375856875,
+      "kappa_v2": 0.5664155375856875
+    },
+    {
+      "member": "mass/lstm-gru-s42",
+      "cohort": "hmc",
+      "error": null,
+      "nights_published": 151,
+      "nights_v2": 151,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5555419372651358,
+      "kappa_v2": 0.5555419372651358
+    },
+    {
+      "member": "mass/lstm-gru-s42",
+      "cohort": "hpap",
+      "error": null,
+      "nights_published": 233,
+      "nights_v2": 233,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.7122354838480841,
+      "kappa_v2": 0.7122354838480841
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "cohort": "ccshs",
+      "error": null,
+      "nights_published": 300,
+      "nights_v2": 504,
+      "delta_kappa": -0.0009470256110956088,
+      "delta_n_epochs": 227077,
+      "kappa_published": 0.7932985846607642,
+      "kappa_v2": 0.7923515590496686
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "cohort": "dcsm",
+      "error": null,
+      "nights_published": 255,
+      "nights_v2": 255,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.6809081267219731,
+      "kappa_v2": 0.6809081267219731
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "cohort": "dreams",
+      "error": null,
+      "nights_published": 18,
+      "nights_v2": 18,
+      "delta_kappa": 0.001781728909443947,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5905905040346922,
+      "kappa_v2": 0.5923722329441361
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "cohort": "hmc",
+      "error": null,
+      "nights_published": 151,
+      "nights_v2": 151,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5571444780872199,
+      "kappa_v2": 0.5571444780872199
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "cohort": "hpap",
+      "error": null,
+      "nights_published": 233,
+      "nights_v2": 233,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.706697893823744,
+      "kappa_v2": 0.706697893823744
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "cohort": "ccshs",
+      "error": null,
+      "nights_published": 300,
+      "nights_v2": 504,
+      "delta_kappa": 0.0015597014065846793,
+      "delta_n_epochs": 227077,
+      "kappa_published": 0.807254240765314,
+      "kappa_v2": 0.8088139421718987
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "cohort": "dcsm",
+      "error": null,
+      "nights_published": 255,
+      "nights_v2": 255,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.8108822741081098,
+      "kappa_v2": 0.8108822741081098
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "cohort": "dreams",
+      "error": null,
+      "nights_published": 18,
+      "nights_v2": 18,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.32797369165999113,
+      "kappa_v2": 0.32797369165999113
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "cohort": "hmc",
+      "error": null,
+      "nights_published": 151,
+      "nights_v2": 151,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.6833824572654963,
+      "kappa_v2": 0.6833824572654963
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "cohort": "hpap",
+      "error": null,
+      "nights_published": 233,
+      "nights_v2": 233,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.6205962055817635,
+      "kappa_v2": 0.6205962055817635
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "cohort": "ccshs",
+      "error": null,
+      "nights_published": 300,
+      "nights_v2": 504,
+      "delta_kappa": -0.0019929568330935288,
+      "delta_n_epochs": 227077,
+      "kappa_published": 0.7226295132116415,
+      "kappa_v2": 0.720636556378548
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "cohort": "dcsm",
+      "error": null,
+      "nights_published": 255,
+      "nights_v2": 255,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.756365728761345,
+      "kappa_v2": 0.756365728761345
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "cohort": "dreams",
+      "error": null,
+      "nights_published": 18,
+      "nights_v2": 18,
+      "delta_kappa": -0.0019976242759203178,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.38474682368627966,
+      "kappa_v2": 0.38274919941035934
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "cohort": "hmc",
+      "error": null,
+      "nights_published": 151,
+      "nights_v2": 151,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5852122077048836,
+      "kappa_v2": 0.5852122077048836
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "cohort": "hpap",
+      "error": null,
+      "nights_published": 233,
+      "nights_v2": 233,
+      "delta_kappa": 0.0,
+      "delta_n_epochs": 0,
+      "kappa_published": 0.5981282796027165,
+      "kappa_v2": 0.5981282796027165
+    }
+  ],
+  "members": [
+    {
+      "member": "mass/lstm-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8203717960348835,
+        "acc": 0.8754149092814895,
+        "macro_f1": 0.8304644455788568,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8203717960348835,
+        "acc": 0.8754149092814895,
+        "macro_f1": 0.8304644455788568,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-mamba-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8211723674002517,
+        "acc": 0.87601387606379,
+        "macro_f1": 0.8324209159639961,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8211723674002517,
+        "acc": 0.87601387606379,
+        "macro_f1": 0.8324209159639961,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-mlstm-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8127581500579484,
+        "acc": 0.8703486485811974,
+        "macro_f1": 0.8267718559252788,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8127581500579484,
+        "acc": 0.8703486485811974,
+        "macro_f1": 0.8267718559252788,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-s4d-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.819481591102978,
+        "acc": 0.8749906411440266,
+        "macro_f1": 0.829496699657529,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.819481591102978,
+        "acc": 0.8749906411440266,
+        "macro_f1": 0.829496699657529,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-slstm-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8162457218837517,
+        "acc": 0.8730939130000749,
+        "macro_f1": 0.8283181979987132,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8162457218837517,
+        "acc": 0.8730939130000749,
+        "macro_f1": 0.8283181979987132,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-tcn-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8143241584004406,
+        "acc": 0.872145548928099,
+        "macro_f1": 0.8251539967972817,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8143241584004406,
+        "acc": 0.872145548928099,
+        "macro_f1": 0.8251539967972817,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/lstm-tf-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8225492276544903,
+        "acc": 0.8770121540342909,
+        "macro_f1": 0.8325077499422445,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8225492276544903,
+        "acc": 0.8770121540342909,
+        "macro_f1": 0.8325077499422445,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/mamba-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8221964806981745,
+        "acc": 0.8772367665776536,
+        "macro_f1": 0.8320567382613355,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8221964806981745,
+        "acc": 0.8772367665776536,
+        "macro_f1": 0.8320567382613355,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/mamba-mamba-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8246024249420314,
+        "acc": 0.8790336669245551,
+        "macro_f1": 0.835058648003194,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8246024249420314,
+        "acc": 0.8790336669245551,
+        "macro_f1": 0.835058648003194,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/mlstm-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8232759227293075,
+        "acc": 0.8773365943747037,
+        "macro_f1": 0.8345422838748414,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8232759227293075,
+        "acc": 0.8773365943747037,
+        "macro_f1": 0.8345422838748414,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/mlstm-mlstm-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8227893211272167,
+        "acc": 0.877111981831341,
+        "macro_f1": 0.8343451362784627,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8227893211272167,
+        "acc": 0.877111981831341,
+        "macro_f1": 0.8343451362784627,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/patch-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.806766336976166,
+        "acc": 0.8658813546632059,
+        "macro_f1": 0.8126813354885002,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.806766336976166,
+        "acc": 0.8658813546632059,
+        "macro_f1": 0.8126813354885002,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/patchbp-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8030490346663461,
+        "acc": 0.8635104444832664,
+        "macro_f1": 0.8070845311133464,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8030490346663461,
+        "acc": 0.8635104444832664,
+        "macro_f1": 0.8070845311133464,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/rawcnn-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8097454334212373,
+        "acc": 0.8689760163717587,
+        "macro_f1": 0.8148106532037307,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8097454334212373,
+        "acc": 0.8689760163717587,
+        "macro_f1": 0.8148106532037307,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/rawcnn-tcn-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8105534028706042,
+        "acc": 0.869375327559959,
+        "macro_f1": 0.8173148858621749,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8105534028706042,
+        "acc": 0.869375327559959,
+        "macro_f1": 0.8173148858621749,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/rawcnnbp-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8057323586325273,
+        "acc": 0.8661059672065686,
+        "macro_f1": 0.8130819923270881,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8057323586325273,
+        "acc": 0.8661059672065686,
+        "macro_f1": 0.8130819923270881,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/s4d-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8193024774527556,
+        "acc": 0.8754149092814895,
+        "macro_f1": 0.8306765438151107,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8193024774527556,
+        "acc": 0.8754149092814895,
+        "macro_f1": 0.8306765438151107,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/s4d-s4d-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8233914640328572,
+        "acc": 0.8781851306496294,
+        "macro_f1": 0.8341896284944379,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8233914640328572,
+        "acc": 0.8781851306496294,
+        "macro_f1": 0.8341896284944379,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/s4d-tf-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8156943161688714,
+        "acc": 0.8733434824927001,
+        "macro_f1": 0.8244848638149197,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8156943161688714,
+        "acc": 0.8733434824927001,
+        "macro_f1": 0.8244848638149197,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/slstm-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8208143669735424,
+        "acc": 0.8757892635204273,
+        "macro_f1": 0.8321543521508257,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8208143669735424,
+        "acc": 0.8757892635204273,
+        "macro_f1": 0.8321543521508257,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/slstm-tf-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8257372342411002,
+        "acc": 0.8792333225186553,
+        "macro_f1": 0.8351665360543843,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8257372342411002,
+        "acc": 0.8792333225186553,
+        "macro_f1": 0.8351665360543843,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/tf-gru-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8152316137406106,
+        "acc": 0.872045721131049,
+        "macro_f1": 0.8267714010712715,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.8152316137406106,
+        "acc": 0.872045721131049,
+        "macro_f1": 0.8267714010712715,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "mass/tf-tf-s42",
+      "trainset": "mass",
+      "seq_len": 20,
+      "bs": 64,
+      "test_split": "mass_fold0",
+      "nights_expected": 34,
+      "nights_evaluated": 34,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.818211842083432,
+        "acc": 0.8742419326661509,
+        "macro_f1": 0.8275440324981661,
+        "n_epochs": 40069
+      },
+      "v2": {
+        "kappa": 0.818211842083432,
+        "acc": 0.8742419326661509,
+        "macro_f1": 0.8275440324981661,
+        "n_epochs": 40069
+      }
+    },
+    {
+      "member": "shhs/lstm-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8219443579694481,
+        "acc": 0.8737508765622702,
+        "macro_f1": 0.806524954391435,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8219443579694481,
+        "acc": 0.8737508765622702,
+        "macro_f1": 0.806524954391435,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-mamba-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8217420998970093,
+        "acc": 0.8739398658744273,
+        "macro_f1": 0.804057918138605,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8217420998970093,
+        "acc": 0.8739398658744273,
+        "macro_f1": 0.804057918138605,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-mlstm-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8221204850409859,
+        "acc": 0.8738844479558248,
+        "macro_f1": 0.8065626218912973,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8221204850409859,
+        "acc": 0.8738844479558248,
+        "macro_f1": 0.8065626218912973,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-s4d-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.82080067304952,
+        "acc": 0.8729458957702629,
+        "macro_f1": 0.8040897915433167,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.82080067304952,
+        "acc": 0.8729458957702629,
+        "macro_f1": 0.8040897915433167,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-slstm-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8238333049439154,
+        "acc": 0.8751540866807296,
+        "macro_f1": 0.8090554732678621,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8238333049439154,
+        "acc": 0.8751540866807296,
+        "macro_f1": 0.8090554732678621,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-tcn-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 3.804804705742626e-07,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 5.489119156987243e-07,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.821694290789889,
+        "acc": 0.8737771645492995,
+        "macro_f1": 0.8052398336016783,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8216946712703596,
+        "acc": 0.8737771645492995,
+        "macro_f1": 0.805240382513594,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/lstm-tf-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8219657506089785,
+        "acc": 0.8741288551865843,
+        "macro_f1": 0.8004745535757805,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8219657506089785,
+        "acc": 0.8741288551865843,
+        "macro_f1": 0.8004745535757805,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/mamba-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8255564501506345,
+        "acc": 0.8761729237996514,
+        "macro_f1": 0.8144141827874843,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8255564501506345,
+        "acc": 0.8761729237996514,
+        "macro_f1": 0.8144141827874843,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/mamba-mamba-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8247870951720592,
+        "acc": 0.87582762753759,
+        "macro_f1": 0.8047671381791538,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8247870951720592,
+        "acc": 0.87582762753759,
+        "macro_f1": 0.8047671381791538,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/mlstm-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8241894930991235,
+        "acc": 0.8755270919020922,
+        "macro_f1": 0.8087573635055989,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8241894930991235,
+        "acc": 0.8755270919020922,
+        "macro_f1": 0.8087573635055989,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/mlstm-mlstm-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.826322522751107,
+        "acc": 0.8770269281350378,
+        "macro_f1": 0.8123037449847372,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.826322522751107,
+        "acc": 0.8770269281350378,
+        "macro_f1": 0.8123037449847372,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/patch-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8133947767413399,
+        "acc": 0.8675291494699419,
+        "macro_f1": 0.7996066287034929,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8133947767413399,
+        "acc": 0.8675291494699419,
+        "macro_f1": 0.7996066287034929,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/rawcnn-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.817587313229375,
+        "acc": 0.870451378947017,
+        "macro_f1": 0.8039371899453931,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.817587313229375,
+        "acc": 0.870451378947017,
+        "macro_f1": 0.8039371899453931,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/rawcnn-tcn-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8148507742059848,
+        "acc": 0.869282629253414,
+        "macro_f1": 0.7980167575940349,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8148507742059848,
+        "acc": 0.869282629253414,
+        "macro_f1": 0.7980167575940349,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/s4d-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8253329705044907,
+        "acc": 0.8759995651824848,
+        "macro_f1": 0.807593636796649,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8253329705044907,
+        "acc": 0.8759995651824848,
+        "macro_f1": 0.807593636796649,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/s4d-s4d-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8259627325382616,
+        "acc": 0.8763441509584102,
+        "macro_f1": 0.8111504927926081,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8259627325382616,
+        "acc": 0.8763441509584102,
+        "macro_f1": 0.8111504927926081,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/s4d-tf-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 64,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8243216693803932,
+        "acc": 0.8758873083730081,
+        "macro_f1": 0.7990956633333421,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8243216693803932,
+        "acc": 0.8758873083730081,
+        "macro_f1": 0.7990956633333421,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/slstm-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8268992932930934,
+        "acc": 0.877224443280826,
+        "macro_f1": 0.8123124001817411,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8268992932930934,
+        "acc": 0.877224443280826,
+        "macro_f1": 0.8123124001817411,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/slstm-tf-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8273029309362883,
+        "acc": 0.8773281742566716,
+        "macro_f1": 0.8131740591801812,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8273029309362883,
+        "acc": 0.8773281742566716,
+        "macro_f1": 0.8131740591801812,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/tf-gru-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8244609399331302,
+        "acc": 0.8756429011422485,
+        "macro_f1": 0.8087324632412031,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8244609399331302,
+        "acc": 0.8756429011422485,
+        "macro_f1": 0.8087324632412031,
+        "n_epochs": 1407487
+      }
+    },
+    {
+      "member": "shhs/tf-tf-s42",
+      "trainset": "shhs",
+      "seq_len": 21,
+      "bs": 512,
+      "test_split": "shhs1",
+      "nights_expected": 1532,
+      "nights_evaluated": 1532,
+      "delta_kappa": 0.0,
+      "delta_acc": 0.0,
+      "delta_macro_f1": 0.0,
+      "delta_n_epochs": 0,
+      "published": {
+        "kappa": 0.8257927883909197,
+        "acc": 0.8764322512392655,
+        "macro_f1": 0.8112102696301227,
+        "n_epochs": 1407487
+      },
+      "v2": {
+        "kappa": 0.8257927883909197,
+        "acc": 0.8764322512392655,
+        "macro_f1": 0.8112102696301227,
+        "n_epochs": 1407487
+      }
+    }
+  ],
+  "spot_check_withheld": "Alzheimer, Parkinson and LSEC cohorts removed: results on these cohorts are not published."
+}

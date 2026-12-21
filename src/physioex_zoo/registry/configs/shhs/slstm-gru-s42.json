@@ -1,0 +1,72 @@
+{
+  "format": "physioex-model-config",
+  "format_version": 1,
+  "model_class": "physioex_zoo.registry:make_model",
+  "model_kwargs": {
+    "modalities": [
+      "EEG",
+      "EOG",
+      "EMG"
+    ],
+    "epoch": "slstm",
+    "seq": "gru",
+    "dropout": 0.1,
+    "points": [
+      "F"
+    ],
+    "hook": "identity",
+    "seq_len": 21,
+    "stage": "S3_F"
+  },
+  "input_spec": {
+    "channels": [
+      "EEG",
+      "EOG",
+      "EMG"
+    ],
+    "fs": {
+      "EEG": 100.0,
+      "EOG": 100.0,
+      "EMG": 100.0
+    },
+    "epoch_sec": 30.0,
+    "seq_len": 21,
+    "needs_offset_db": true,
+    "needs_lengths": false,
+    "cache_profile": "clean",
+    "dtype": "float32"
+  },
+  "cache_spec": {
+    "EEG": "cs1:251214b55bfd72e6",
+    "EOG": "cs1:dc40d1e6f930a865",
+    "EMG": "cs1:976a8780d3a87ea1"
+  },
+  "physioex_min": "2.2.0",
+  "hf_revision": "a589b783fb1db127a673c8d67e649637d6a54db7",
+  "extra": {
+    "member": "shhs/slstm-gru-s42",
+    "trainset": "shhs",
+    "hf_repo": "xmai-lab/physioex-zoo",
+    "hf_path": "shhs/slstm-gru-s42",
+    "stages": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "S2_F",
+      "S3_F"
+    ],
+    "training_cache_profile": "clean",
+    "run": {
+      "issue": "42",
+      "git_sha": "5e2f1c2b2b52e3c045dbe917dbf955c6dd58ecc1",
+      "config_hash": "86beae2583",
+      "seed": 42,
+      "datasets": [
+        "shhs_visit1"
+      ],
+      "pipe": "702cb90947921189",
+      "stage": "S3",
+      "arch": "mm"
+    }
+  }
+}

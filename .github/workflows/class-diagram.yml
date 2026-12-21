@@ -1,0 +1,70 @@
+# Regenerates the class and package diagrams from src/ after every push to main
+# and commits them to docs/architecture/DIAGRAMS.md (Mermaid, rendered by GitHub).
+name: Class diagram
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: class-diagram
+  cancel-in-progress: true
+
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pyreverse
+        run: pip install "pylint==4.1.4"
+
+      - name: Generate Mermaid diagrams
+        run: |
+          set -euo pipefail
+          mkdir -p build/diagrams docs/architecture
+          for pkg in src/*/; do
+            [ -f "$pkg/__init__.py" ] || continue
+            name=$(basename "$pkg")
+            pyreverse -o mmd -p "$name" -d build/diagrams "$pkg"
+          done
+          {
+            echo "# Architecture diagrams"
+            echo
+            echo "Generated automatically from \`src/\` by the *Class diagram* workflow. Do not edit by hand."
+            echo
+            echo "Last update: commit \`${GITHUB_SHA::7}\`."
+            for f in build/diagrams/packages_*.mmd build/diagrams/classes_*.mmd; do
+              [ -f "$f" ] || continue
+              kind=$(basename "$f" .mmd)
+              echo
+              echo "## ${kind/_/ — }"
+              echo
+              echo '```mermaid'
+              cat "$f"
+              echo '```'
+            done
+          } > docs/architecture/DIAGRAMS.md
+
+      - name: Commit if changed
+        run: |
+          # Ignore the "Last update" line so a commit that does not change the classes does not trigger a new commit.
+          if git diff --quiet -I '^Last update:' -- docs/architecture/DIAGRAMS.md && \
+             git ls-files --error-unmatch docs/architecture/DIAGRAMS.md >/dev/null 2>&1; then
+            echo "Diagrams unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/architecture/DIAGRAMS.md
+          git commit -m "docs: update class diagrams [skip ci]"
+          git push

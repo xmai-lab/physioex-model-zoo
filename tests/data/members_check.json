@@ -1,0 +1,24 @@
+{
+ "source": "run.json of the staged upload (S3_F config + EEG/EOG/EMG branch configs)",
+ "fields": [
+  "trainset",
+  "epoch",
+  "seq",
+  "seed",
+  "seq_len",
+  "stages",
+  "modalities",
+  "points",
+  "hook",
+  "dropout",
+  "hf_path"
+ ],
+ "members_yaml": 44,
+ "members_staged": 44,
+ "per_trainset": {
+  "mass": 23,
+  "shhs": 21
+ },
+ "members_mismatched": 0,
+ "mismatches": {}
+}

@@ -1,0 +1,18 @@
+{
+  "name": "zoo-logo3",
+  "kind": "plot",
+  "goal": "Logo of physioex-zoo (the physioex model zoo): the physioex kiwi logo, unchanged, plus a 'MODEL ZOO' banner hugging the lower rim of its round frame",
+  "messages": [
+    "this is the physioex kiwi, unchanged",
+    "this is the physioex model zoo"
+  ],
+  "data": [
+    "source/logo.svg (physioex docs/assets/images/logo.svg, embedded raster)",
+    "source/logo_bar.svg (physioex docs/assets/images/logo_bar.svg, embedded raster)",
+    "source/fig_v2.py (previous version)"
+  ],
+  "target": "slide",
+  "target_desc": "16:9, 254 x 143 mm, text >= 14 pt",
+  "notes": "Start from source/fig_v2.py: copy it to fig.py. KEEP everything (sources read from source/*.svg relative to the script, 1:1 paste, the 'differing bird/disc pixels = 0' assert, crest-green fill, brown outline, white MODEL ZOO lettering with brown outline, the logo-bar and favicon code UNCHANGED, all outputs). CHANGE ONLY round_logo(): today the banner is a ring lying entirely OUTSIDE the disc (inner radius >= disc radius), so its two ends stick out past the left and right sides of the disc and the whole thing reads like a bracket around the disc. Required: the banner overlaps the disc's white rim, i.e. its inner radius is inside the disc (it may cover rim/background pixels but no bird pixel: the bird's feet reach into the lower rim, so let the band's inner edge go around them or keep the band in the rim zone outside the feet; the pixel assert must still print 0) and its outer radius is at most the disc's outer radius + about 8% of R. Span about 120-150 degrees centred on the bottom, ends cut radially or rounded. Add an assert, printed like the pixel check: every non-transparent banner pixel lies within the disc's bounding circle enlarged by the outline width + 8% of R, and the banner's horizontal extent is strictly inside [cx - R, cx + R] where R is the disc's outer radius (white rim included). The text still sits on the band along the arc and must stay readable.",
+  "created": "2026-12-21T10:37:07"
+}

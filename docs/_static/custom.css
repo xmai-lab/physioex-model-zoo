@@ -1,0 +1,20 @@
+/* physioex-zoo: same palette as the physioex docs (teal / purple, teal / lime in dark mode). */
+
+html[data-theme="light"] {
+    --pst-color-primary: #009688;
+    --pst-color-secondary: #9c27b0;
+    --pst-color-link: #00796b;
+    --pst-color-link-hover: #9c27b0;
+}
+
+html[data-theme="dark"] {
+    --pst-color-primary: #26a69a;
+    --pst-color-secondary: #cddc39;
+    --pst-color-link: #26a69a;
+    --pst-color-link-hover: #cddc39;
+}
+
+table.table th {
+    background-color: rgb(50, 128, 128);
+    color: white;
+}

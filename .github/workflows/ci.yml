@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"  # nightly, against physioex main
+  workflow_dispatch:
+
+jobs:
+  checks:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # torch comes from the CPU-only index (see [tool.uv.sources] in pyproject.toml).
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Tests
+        run: uv run pytest -q
+
+  docs:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --locked --group docs
+      - name: Build (strict)
+        run: uv run sphinx-build -W -b html docs docs/_build/html
+
+  nightly-physioex-main:
+    # Runs against physioex main instead of the pinned branch. Allowed to fail; a failure is
+    # reported as a warning and in the job summary, it does not mark the workflow red.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install with physioex main
+        id: install
+        continue-on-error: true
+        run: |
+          uv sync --locked
+          uv pip install --reinstall-package physioex \
+            "physioex @ git+https://github.com/guidogagl/physioex@main"
+      - name: Tests
+        id: tests
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        # --no-sync: plain `uv run` would re-sync physioex back to the pinned branch.
+        run: uv run --no-sync pytest -q
+      - name: Report
+        if: always()
+        run: |
+          if [ "${{ steps.install.outcome }}" != "success" ] || [ "${{ steps.tests.outcome }}" != "success" ]; then
+            msg="physioex main: install=${{ steps.install.outcome }}, tests=${{ steps.tests.outcome }}"
+            echo "::warning title=Nightly against physioex main failed::$msg"
+            echo "### :warning: Nightly against physioex main failed" >> "$GITHUB_STEP_SUMMARY"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "### Nightly against physioex main passed" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,119 @@
+[project]
+name = "physioex-zoo"
+version = "1.0.0"
+description = "Pretrained sleep-staging models for physioex, loadable by name."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Guido Gagliardi", email = "guido.gagliardi@kuleuven.be" }]
+requires-python = ">=3.11"
+dependencies = [
+    "physioex>=2.2,<3",
+    "torch>=2.4",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "huggingface_hub",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+# Foundation-model encoders (physioex_zoo.foundation), as physioex cache-v2 has them.
+# Upper bound on transformers: the reve-base / reve-positions remote code works with transformers
+# 4.56.2 (the version stored in its config.json); newer releases fail loading the position bank
+# with StopIteration in `kernelize`.
+foundation = ["braindecode>=1.0.0", "transformers>=4.40.0,<4.57", "einops>=0.7.0", "safetensors>=0.4.0"]
+
+[project.entry-points."physioex.models"]
+zoo = "physioex_zoo.registry:entries"
+
+[project.entry-points."physioex.lrp_adapters"]
+zoo = "physioex_zoo.lrp:register"
+
+[project.scripts]
+physioex-zoo = "physioex_zoo.cli:main"
+
+[project.urls]
+Repository = "https://github.com/xmai-lab/physioex-model-zoo"
+Documentation = "https://xmai-lab.github.io/physioex-model-zoo/"
+Changelog = "https://github.com/xmai-lab/physioex-model-zoo/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "physioex-zoo[foundation]",
+    "torchaudio",  # braindecode dependency: pinned to the CPU index below like torch
+    "pytest>=8",
+    "pre-commit>=4",
+    "ruff>=0.8",
+    "zennit>=0.5.1",
+    "torchvision>=0.29.2",
+]
+docs = [
+    "sphinx>=7",
+    "pydata-sphinx-theme>=0.15",
+    "myst-parser>=3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/physioex_zoo"]
+
+# CPU-only torch for local development and CI (not part of the published metadata).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Ported from physioex cache-v2 (f9f92a5) with imports rewired only: kept close to upstream so the
+# diff stays reviewable; not reformatted.
+extend-exclude = [
+    "src/physioex_zoo/foundation/base.py",
+    "src/physioex_zoo/foundation/bendr.py",
+    "src/physioex_zoo/foundation/biot.py",
+    "src/physioex_zoo/foundation/cbramod.py",
+    "src/physioex_zoo/foundation/channel_mapping.py",
+    "src/physioex_zoo/foundation/checkpoints.py",
+    "src/physioex_zoo/foundation/labram.py",
+    "src/physioex_zoo/foundation/neurolm.py",
+    "src/physioex_zoo/foundation/preproc.py",
+    "src/physioex_zoo/foundation/reve.py",
+    "src/physioex_zoo/foundation/sjepa.py",
+    "src/physioex_zoo/foundation/sleepfm.py",
+    "src/physioex_zoo/foundation/tfc.py",
+    "tests/foundation/test_bendr_fixes.py",
+    "tests/foundation/test_biot_fixes.py",
+    "tests/foundation/test_foundation_base.py",
+    "tests/foundation/test_foundation_encoders.py",
+    "tests/foundation/test_foundation_preproc.py",
+    "tests/foundation/test_labram_fixes.py",
+    "tests/foundation/test_reve_fixes.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"figures/**/*.py" = ["E402", "E501", "B905", "F841"]
+# From #12 (κ parity), merged as reviewed: long report strings and loop-scoped lambdas kept as is.
+"scripts/cluster/z5_kappa_parity.py" = ["E501", "E741", "B023"]
+"src/physioex_zoo/evaluate.py" = ["E501", "B905"]
+"tests/test_evaluate.py" = ["E501", "B905"]
+# From #15 (recipes), merged as reviewed: long docstring lines.
+"scripts/cluster/z4b_equivalence.py" = ["E501"]
+"src/physioex_zoo/recipes/*.py" = ["E501"]
+"tests/test_lrp.py" = ["E501"]
+"tests/test_recipes.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: needs network and a Hugging Face token (run with ZOO_NETWORK_TESTS=1)"]

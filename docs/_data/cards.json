@@ -1,0 +1,2034 @@
+{
+ "hf_repo": "xmai-lab/physioex-zoo",
+ "members": {
+  "mass/lstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8415,
+     "kappa": 0.7775,
+     "macro_f1": 0.7794,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7906,
+     "kappa": 0.6948,
+     "macro_f1": 0.696,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7632,
+     "kappa": 0.5664,
+     "macro_f1": 0.6567,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6687,
+     "kappa": 0.5555,
+     "macro_f1": 0.6169,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7915,
+     "kappa": 0.7122,
+     "macro_f1": 0.7461,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2354084,
+   "test": {
+    "acc": 0.8754,
+    "kappa": 0.8204,
+    "macro_f1": 0.8305,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7954,
+    "mass_ss02": 0.8309,
+    "mass_ss03": 0.7941,
+    "mass_ss04": 0.8478,
+    "mass_ss05": 0.8287
+   }
+  },
+  "mass/lstm-mamba-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.842,
+     "kappa": 0.7771,
+     "macro_f1": 0.7839,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7941,
+     "kappa": 0.7011,
+     "macro_f1": 0.7,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7911,
+     "kappa": 0.6044,
+     "macro_f1": 0.7066,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6537,
+     "kappa": 0.5365,
+     "macro_f1": 0.5992,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7874,
+     "kappa": 0.7057,
+     "macro_f1": 0.7374,
+     "nights": 233
+    }
+   },
+   "n_trainable": 4255652,
+   "test": {
+    "acc": 0.876,
+    "kappa": 0.8212,
+    "macro_f1": 0.8324,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7866,
+    "mass_ss02": 0.8293,
+    "mass_ss03": 0.7958,
+    "mass_ss04": 0.8567,
+    "mass_ss05": 0.8319
+   }
+  },
+  "mass/lstm-mlstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8362,
+     "kappa": 0.7687,
+     "macro_f1": 0.7787,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7909,
+     "kappa": 0.6971,
+     "macro_f1": 0.697,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7419,
+     "kappa": 0.5433,
+     "macro_f1": 0.6345,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6725,
+     "kappa": 0.5591,
+     "macro_f1": 0.617,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7863,
+     "kappa": 0.7031,
+     "macro_f1": 0.7327,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8768612,
+   "test": {
+    "acc": 0.8703,
+    "kappa": 0.8128,
+    "macro_f1": 0.8268,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7879,
+    "mass_ss02": 0.8201,
+    "mass_ss03": 0.7866,
+    "mass_ss04": 0.8439,
+    "mass_ss05": 0.8177
+   }
+  },
+  "mass/lstm-s4d-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8458,
+     "kappa": 0.783,
+     "macro_f1": 0.7852,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7671,
+     "kappa": 0.663,
+     "macro_f1": 0.6838,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7679,
+     "kappa": 0.5783,
+     "macro_f1": 0.6581,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6667,
+     "kappa": 0.554,
+     "macro_f1": 0.6128,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7896,
+     "kappa": 0.7085,
+     "macro_f1": 0.739,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2254244,
+   "test": {
+    "acc": 0.875,
+    "kappa": 0.8195,
+    "macro_f1": 0.8295,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7913,
+    "mass_ss02": 0.8263,
+    "mass_ss03": 0.7999,
+    "mass_ss04": 0.8475,
+    "mass_ss05": 0.8247
+   }
+  },
+  "mass/lstm-slstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8411,
+     "kappa": 0.7757,
+     "macro_f1": 0.7839,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7726,
+     "kappa": 0.6714,
+     "macro_f1": 0.6868,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7697,
+     "kappa": 0.5898,
+     "macro_f1": 0.6672,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6677,
+     "kappa": 0.5529,
+     "macro_f1": 0.6139,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.786,
+     "kappa": 0.7034,
+     "macro_f1": 0.7342,
+     "nights": 233
+    }
+   },
+   "n_trainable": 3341204,
+   "test": {
+    "acc": 0.8731,
+    "kappa": 0.8162,
+    "macro_f1": 0.8283,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7867,
+    "mass_ss02": 0.8332,
+    "mass_ss03": 0.7938,
+    "mass_ss04": 0.8407,
+    "mass_ss05": 0.8241
+   }
+  },
+  "mass/lstm-tcn-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8347,
+     "kappa": 0.7657,
+     "macro_f1": 0.7747,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.777,
+     "kappa": 0.6748,
+     "macro_f1": 0.6746,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7409,
+     "kappa": 0.511,
+     "macro_f1": 0.6012,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6609,
+     "kappa": 0.5437,
+     "macro_f1": 0.5997,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7841,
+     "kappa": 0.6984,
+     "macro_f1": 0.7213,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2249636,
+   "test": {
+    "acc": 0.8721,
+    "kappa": 0.8143,
+    "macro_f1": 0.8252,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7803,
+    "mass_ss02": 0.8239,
+    "mass_ss03": 0.7933,
+    "mass_ss04": 0.8438,
+    "mass_ss05": 0.8239
+   }
+  },
+  "mass/lstm-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.852,
+     "kappa": 0.7918,
+     "macro_f1": 0.7959,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7795,
+     "kappa": 0.6811,
+     "macro_f1": 0.6966,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7651,
+     "kappa": 0.5625,
+     "macro_f1": 0.6523,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6828,
+     "kappa": 0.5745,
+     "macro_f1": 0.6318,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7929,
+     "kappa": 0.7127,
+     "macro_f1": 0.7416,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5415332,
+   "test": {
+    "acc": 0.877,
+    "kappa": 0.8225,
+    "macro_f1": 0.8325,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7935,
+    "mass_ss02": 0.8317,
+    "mass_ss03": 0.8016,
+    "mass_ss04": 0.8537,
+    "mass_ss05": 0.826
+   }
+  },
+  "mass/mamba-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8389,
+     "kappa": 0.773,
+     "macro_f1": 0.7809,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7953,
+     "kappa": 0.7031,
+     "macro_f1": 0.6923,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7614,
+     "kappa": 0.5485,
+     "macro_f1": 0.6557,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6401,
+     "kappa": 0.5236,
+     "macro_f1": 0.593,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7928,
+     "kappa": 0.715,
+     "macro_f1": 0.748,
+     "nights": 233
+    }
+   },
+   "n_trainable": 4125476,
+   "test": {
+    "acc": 0.8772,
+    "kappa": 0.8222,
+    "macro_f1": 0.8321,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7974,
+    "mass_ss02": 0.8315,
+    "mass_ss03": 0.7996,
+    "mass_ss04": 0.8506,
+    "mass_ss05": 0.8258
+   }
+  },
+  "mass/mamba-mamba-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8501,
+     "kappa": 0.7878,
+     "macro_f1": 0.7931,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8029,
+     "kappa": 0.7135,
+     "macro_f1": 0.709,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7753,
+     "kappa": 0.5829,
+     "macro_f1": 0.6994,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6648,
+     "kappa": 0.5508,
+     "macro_f1": 0.6108,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7952,
+     "kappa": 0.716,
+     "macro_f1": 0.745,
+     "nights": 233
+    }
+   },
+   "n_trainable": 6027044,
+   "test": {
+    "acc": 0.879,
+    "kappa": 0.8246,
+    "macro_f1": 0.8351,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7982,
+    "mass_ss02": 0.8359,
+    "mass_ss03": 0.8021,
+    "mass_ss04": 0.8567,
+    "mass_ss05": 0.8238
+   }
+  },
+  "mass/mlstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8404,
+     "kappa": 0.7752,
+     "macro_f1": 0.7822,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7664,
+     "kappa": 0.6635,
+     "macro_f1": 0.6822,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7707,
+     "kappa": 0.5704,
+     "macro_f1": 0.6988,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6572,
+     "kappa": 0.5432,
+     "macro_f1": 0.6088,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7893,
+     "kappa": 0.7087,
+     "macro_f1": 0.7372,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8638436,
+   "test": {
+    "acc": 0.8773,
+    "kappa": 0.8233,
+    "macro_f1": 0.8345,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7979,
+    "mass_ss02": 0.826,
+    "mass_ss03": 0.8031,
+    "mass_ss04": 0.852,
+    "mass_ss05": 0.8286
+   }
+  },
+  "mass/mlstm-mlstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8503,
+     "kappa": 0.7884,
+     "macro_f1": 0.7905,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7882,
+     "kappa": 0.692,
+     "macro_f1": 0.6966,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7744,
+     "kappa": 0.5712,
+     "macro_f1": 0.7066,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.67,
+     "kappa": 0.5585,
+     "macro_f1": 0.6204,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7973,
+     "kappa": 0.7198,
+     "macro_f1": 0.7495,
+     "nights": 233
+    }
+   },
+   "n_trainable": 15052964,
+   "test": {
+    "acc": 0.8771,
+    "kappa": 0.8228,
+    "macro_f1": 0.8343,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7946,
+    "mass_ss02": 0.8488,
+    "mass_ss03": 0.802,
+    "mass_ss04": 0.8502,
+    "mass_ss05": 0.817
+   }
+  },
+  "mass/patch-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.791,
+     "kappa": 0.7103,
+     "macro_f1": 0.7211,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7156,
+     "kappa": 0.5941,
+     "macro_f1": 0.6275,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7818,
+     "kappa": 0.5963,
+     "macro_f1": 0.7055,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6254,
+     "kappa": 0.5005,
+     "macro_f1": 0.5721,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7559,
+     "kappa": 0.6645,
+     "macro_f1": 0.7093,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5345900,
+   "test": {
+    "acc": 0.8659,
+    "kappa": 0.8068,
+    "macro_f1": 0.8127,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7729,
+    "mass_ss02": 0.8113,
+    "mass_ss03": 0.7756,
+    "mass_ss04": 0.8412,
+    "mass_ss05": 0.8283
+   }
+  },
+  "mass/patchbp-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.7967,
+     "kappa": 0.7156,
+     "macro_f1": 0.7209,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7304,
+     "kappa": 0.6099,
+     "macro_f1": 0.6327,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7883,
+     "kappa": 0.6053,
+     "macro_f1": 0.694,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6234,
+     "kappa": 0.4958,
+     "macro_f1": 0.5634,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7569,
+     "kappa": 0.6634,
+     "macro_f1": 0.7017,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5345900,
+   "test": {
+    "acc": 0.8635,
+    "kappa": 0.803,
+    "macro_f1": 0.8071,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7679,
+    "mass_ss02": 0.8057,
+    "mass_ss03": 0.7768,
+    "mass_ss04": 0.836,
+    "mass_ss05": 0.8234
+   }
+  },
+  "mass/rawcnn-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.7708,
+     "kappa": 0.6835,
+     "macro_f1": 0.7062,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7397,
+     "kappa": 0.6246,
+     "macro_f1": 0.6229,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7799,
+     "kappa": 0.5894,
+     "macro_f1": 0.6865,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6451,
+     "kappa": 0.5218,
+     "macro_f1": 0.5838,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7582,
+     "kappa": 0.6626,
+     "macro_f1": 0.6897,
+     "nights": 233
+    }
+   },
+   "n_trainable": 9529292,
+   "test": {
+    "acc": 0.869,
+    "kappa": 0.8097,
+    "macro_f1": 0.8148,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7719,
+    "mass_ss02": 0.8163,
+    "mass_ss03": 0.7922,
+    "mass_ss04": 0.8348,
+    "mass_ss05": 0.828
+   }
+  },
+  "mass/rawcnn-tcn-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.7739,
+     "kappa": 0.6881,
+     "macro_f1": 0.7069,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7483,
+     "kappa": 0.6378,
+     "macro_f1": 0.6426,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7688,
+     "kappa": 0.5669,
+     "macro_f1": 0.6713,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6259,
+     "kappa": 0.502,
+     "macro_f1": 0.5717,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7659,
+     "kappa": 0.6761,
+     "macro_f1": 0.709,
+     "nights": 233
+    }
+   },
+   "n_trainable": 9424844,
+   "test": {
+    "acc": 0.8694,
+    "kappa": 0.8106,
+    "macro_f1": 0.8173,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7735,
+    "mass_ss02": 0.8226,
+    "mass_ss03": 0.7827,
+    "mass_ss04": 0.8404,
+    "mass_ss05": 0.831
+   }
+  },
+  "mass/rawcnnbp-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.7948,
+     "kappa": 0.7131,
+     "macro_f1": 0.7312,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7545,
+     "kappa": 0.646,
+     "macro_f1": 0.655,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7716,
+     "kappa": 0.5637,
+     "macro_f1": 0.6727,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6454,
+     "kappa": 0.5245,
+     "macro_f1": 0.5893,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7618,
+     "kappa": 0.6681,
+     "macro_f1": 0.6969,
+     "nights": 233
+    }
+   },
+   "n_trainable": 9529292,
+   "test": {
+    "acc": 0.8661,
+    "kappa": 0.8057,
+    "macro_f1": 0.8131,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7744,
+    "mass_ss02": 0.808,
+    "mass_ss03": 0.7802,
+    "mass_ss04": 0.8337,
+    "mass_ss05": 0.8258
+   }
+  },
+  "mass/s4d-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8422,
+     "kappa": 0.7771,
+     "macro_f1": 0.785,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8135,
+     "kappa": 0.7271,
+     "macro_f1": 0.7031,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7539,
+     "kappa": 0.5492,
+     "macro_f1": 0.6559,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.655,
+     "kappa": 0.5417,
+     "macro_f1": 0.6114,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7918,
+     "kappa": 0.7131,
+     "macro_f1": 0.7451,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2124068,
+   "test": {
+    "acc": 0.8754,
+    "kappa": 0.8193,
+    "macro_f1": 0.8307,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7939,
+    "mass_ss02": 0.8244,
+    "mass_ss03": 0.7996,
+    "mass_ss04": 0.8446,
+    "mass_ss05": 0.8265
+   }
+  },
+  "mass/s4d-s4d-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8438,
+     "kappa": 0.7793,
+     "macro_f1": 0.7863,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7893,
+     "kappa": 0.6935,
+     "macro_f1": 0.6959,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7465,
+     "kappa": 0.5406,
+     "macro_f1": 0.6512,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6578,
+     "kappa": 0.5435,
+     "macro_f1": 0.6094,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7925,
+     "kappa": 0.7128,
+     "macro_f1": 0.7423,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2024228,
+   "test": {
+    "acc": 0.8782,
+    "kappa": 0.8234,
+    "macro_f1": 0.8342,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7963,
+    "mass_ss02": 0.8385,
+    "mass_ss03": 0.8016,
+    "mass_ss04": 0.848,
+    "mass_ss05": 0.8289
+   }
+  },
+  "mass/s4d-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8558,
+     "kappa": 0.7964,
+     "macro_f1": 0.8013,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8052,
+     "kappa": 0.7173,
+     "macro_f1": 0.7028,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7567,
+     "kappa": 0.5585,
+     "macro_f1": 0.6739,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6916,
+     "kappa": 0.5879,
+     "macro_f1": 0.6507,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7925,
+     "kappa": 0.7119,
+     "macro_f1": 0.739,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5185316,
+   "test": {
+    "acc": 0.8733,
+    "kappa": 0.8157,
+    "macro_f1": 0.8245,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7842,
+    "mass_ss02": 0.8087,
+    "mass_ss03": 0.8013,
+    "mass_ss04": 0.8495,
+    "mass_ss05": 0.8217
+   }
+  },
+  "mass/slstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8477,
+     "kappa": 0.7852,
+     "macro_f1": 0.7885,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7755,
+     "kappa": 0.6757,
+     "macro_f1": 0.6925,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7772,
+     "kappa": 0.5751,
+     "macro_f1": 0.6977,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6748,
+     "kappa": 0.566,
+     "macro_f1": 0.6309,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7947,
+     "kappa": 0.7163,
+     "macro_f1": 0.7479,
+     "nights": 233
+    }
+   },
+   "n_trainable": 3211028,
+   "test": {
+    "acc": 0.8758,
+    "kappa": 0.8208,
+    "macro_f1": 0.8322,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7905,
+    "mass_ss02": 0.8219,
+    "mass_ss03": 0.8065,
+    "mass_ss04": 0.8498,
+    "mass_ss05": 0.8251
+   }
+  },
+  "mass/slstm-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8566,
+     "kappa": 0.7976,
+     "macro_f1": 0.8011,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7886,
+     "kappa": 0.6937,
+     "macro_f1": 0.7007,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7688,
+     "kappa": 0.5676,
+     "macro_f1": 0.701,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6855,
+     "kappa": 0.5788,
+     "macro_f1": 0.6397,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.798,
+     "kappa": 0.7204,
+     "macro_f1": 0.7492,
+     "nights": 233
+    }
+   },
+   "n_trainable": 6272276,
+   "test": {
+    "acc": 0.8792,
+    "kappa": 0.8257,
+    "macro_f1": 0.8352,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7921,
+    "mass_ss02": 0.8371,
+    "mass_ss03": 0.8065,
+    "mass_ss04": 0.8559,
+    "mass_ss05": 0.8327
+   }
+  },
+  "mass/tf-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8362,
+     "kappa": 0.7695,
+     "macro_f1": 0.7777,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7625,
+     "kappa": 0.6587,
+     "macro_f1": 0.6792,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7493,
+     "kappa": 0.5609,
+     "macro_f1": 0.6452,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6521,
+     "kappa": 0.5354,
+     "macro_f1": 0.6047,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7868,
+     "kappa": 0.7059,
+     "macro_f1": 0.7408,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5268716,
+   "test": {
+    "acc": 0.872,
+    "kappa": 0.8152,
+    "macro_f1": 0.8268,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.7821,
+    "mass_ss02": 0.8281,
+    "mass_ss03": 0.7942,
+    "mass_ss04": 0.8464,
+    "mass_ss05": 0.82
+   }
+  },
+  "mass/tf-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8538,
+     "kappa": 0.7933,
+     "macro_f1": 0.7969,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7796,
+     "kappa": 0.6809,
+     "macro_f1": 0.6908,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.7837,
+     "kappa": 0.5906,
+     "macro_f1": 0.6944,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6712,
+     "kappa": 0.5571,
+     "macro_f1": 0.616,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.789,
+     "kappa": 0.7067,
+     "macro_f1": 0.734,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8329964,
+   "test": {
+    "acc": 0.8742,
+    "kappa": 0.8182,
+    "macro_f1": 0.8275,
+    "n_epochs": 40069
+   },
+   "test_per_dataset": {
+    "mass_ss01": 0.785,
+    "mass_ss02": 0.8307,
+    "mass_ss03": 0.7928,
+    "mass_ss04": 0.8567,
+    "mass_ss05": 0.82
+   }
+  },
+  "shhs/lstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8628,
+     "kappa": 0.8073,
+     "macro_f1": 0.8084,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8707,
+     "kappa": 0.8109,
+     "macro_f1": 0.765,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.519,
+     "kappa": 0.328,
+     "macro_f1": 0.5625,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.763,
+     "kappa": 0.6834,
+     "macro_f1": 0.6949,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7183,
+     "kappa": 0.6206,
+     "macro_f1": 0.66,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2354084,
+   "test": {
+    "acc": 0.8738,
+    "kappa": 0.8219,
+    "macro_f1": 0.8065,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8219
+   }
+  },
+  "shhs/lstm-mamba-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8627,
+     "kappa": 0.8067,
+     "macro_f1": 0.8113,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8581,
+     "kappa": 0.7906,
+     "macro_f1": 0.7574,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5701,
+     "kappa": 0.3648,
+     "macro_f1": 0.5908,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7722,
+     "kappa": 0.6967,
+     "macro_f1": 0.7093,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7253,
+     "kappa": 0.6291,
+     "macro_f1": 0.666,
+     "nights": 233
+    }
+   },
+   "n_trainable": 4255652,
+   "test": {
+    "acc": 0.8739,
+    "kappa": 0.8217,
+    "macro_f1": 0.8041,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8217
+   }
+  },
+  "shhs/lstm-mlstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8562,
+     "kappa": 0.7996,
+     "macro_f1": 0.8094,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8583,
+     "kappa": 0.7929,
+     "macro_f1": 0.7599,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5385,
+     "kappa": 0.3338,
+     "macro_f1": 0.5833,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7604,
+     "kappa": 0.6826,
+     "macro_f1": 0.6967,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7089,
+     "kappa": 0.6094,
+     "macro_f1": 0.6575,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8768612,
+   "test": {
+    "acc": 0.8739,
+    "kappa": 0.8221,
+    "macro_f1": 0.8066,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8221
+   }
+  },
+  "shhs/lstm-s4d-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8358,
+     "kappa": 0.7671,
+     "macro_f1": 0.779,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8602,
+     "kappa": 0.7934,
+     "macro_f1": 0.7592,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5005,
+     "kappa": 0.2974,
+     "macro_f1": 0.5599,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.735,
+     "kappa": 0.6454,
+     "macro_f1": 0.6725,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7275,
+     "kappa": 0.6299,
+     "macro_f1": 0.6673,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2254244,
+   "test": {
+    "acc": 0.8729,
+    "kappa": 0.8208,
+    "macro_f1": 0.8041,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8208
+   }
+  },
+  "shhs/lstm-slstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8715,
+     "kappa": 0.8204,
+     "macro_f1": 0.8264,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8682,
+     "kappa": 0.8087,
+     "macro_f1": 0.773,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5376,
+     "kappa": 0.335,
+     "macro_f1": 0.5979,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7832,
+     "kappa": 0.7116,
+     "macro_f1": 0.7202,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7141,
+     "kappa": 0.6168,
+     "macro_f1": 0.6623,
+     "nights": 233
+    }
+   },
+   "n_trainable": 3341204,
+   "test": {
+    "acc": 0.8752,
+    "kappa": 0.8238,
+    "macro_f1": 0.8091,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8238
+   }
+  },
+  "shhs/lstm-tcn-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8117,
+     "kappa": 0.7367,
+     "macro_f1": 0.7648,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8365,
+     "kappa": 0.7599,
+     "macro_f1": 0.7494,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.494,
+     "kappa": 0.2889,
+     "macro_f1": 0.5518,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7556,
+     "kappa": 0.674,
+     "macro_f1": 0.6989,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7012,
+     "kappa": 0.5957,
+     "macro_f1": 0.6467,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2249636,
+   "test": {
+    "acc": 0.8738,
+    "kappa": 0.8217,
+    "macro_f1": 0.8052,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8217
+   }
+  },
+  "shhs/lstm-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.79,
+     "kappa": 0.7097,
+     "macro_f1": 0.7423,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8196,
+     "kappa": 0.7309,
+     "macro_f1": 0.7194,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5877,
+     "kappa": 0.3857,
+     "macro_f1": 0.5745,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7031,
+     "kappa": 0.6041,
+     "macro_f1": 0.6315,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7096,
+     "kappa": 0.6039,
+     "macro_f1": 0.6453,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5415332,
+   "test": {
+    "acc": 0.8741,
+    "kappa": 0.822,
+    "macro_f1": 0.8005,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.822
+   }
+  },
+  "shhs/mamba-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8197,
+     "kappa": 0.7509,
+     "macro_f1": 0.7636,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8516,
+     "kappa": 0.7803,
+     "macro_f1": 0.7515,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5887,
+     "kappa": 0.3933,
+     "macro_f1": 0.5913,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.732,
+     "kappa": 0.6474,
+     "macro_f1": 0.6751,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7334,
+     "kappa": 0.6413,
+     "macro_f1": 0.6815,
+     "nights": 233
+    }
+   },
+   "n_trainable": 4125476,
+   "test": {
+    "acc": 0.8762,
+    "kappa": 0.8256,
+    "macro_f1": 0.8144,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8256
+   }
+  },
+  "shhs/mamba-mamba-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8743,
+     "kappa": 0.8227,
+     "macro_f1": 0.8188,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8629,
+     "kappa": 0.7998,
+     "macro_f1": 0.7589,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5617,
+     "kappa": 0.355,
+     "macro_f1": 0.6045,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7718,
+     "kappa": 0.6964,
+     "macro_f1": 0.7007,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7247,
+     "kappa": 0.6293,
+     "macro_f1": 0.6603,
+     "nights": 233
+    }
+   },
+   "n_trainable": 6027044,
+   "test": {
+    "acc": 0.8758,
+    "kappa": 0.8248,
+    "macro_f1": 0.8048,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8248
+   }
+  },
+  "shhs/mlstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8303,
+     "kappa": 0.7617,
+     "macro_f1": 0.7747,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8614,
+     "kappa": 0.7961,
+     "macro_f1": 0.7573,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5915,
+     "kappa": 0.4029,
+     "macro_f1": 0.5936,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.76,
+     "kappa": 0.6796,
+     "macro_f1": 0.6937,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.719,
+     "kappa": 0.6204,
+     "macro_f1": 0.6612,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8638436,
+   "test": {
+    "acc": 0.8755,
+    "kappa": 0.8242,
+    "macro_f1": 0.8088,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8242
+   }
+  },
+  "shhs/mlstm-mlstm-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8578,
+     "kappa": 0.7996,
+     "macro_f1": 0.8026,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8619,
+     "kappa": 0.797,
+     "macro_f1": 0.7585,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.598,
+     "kappa": 0.3854,
+     "macro_f1": 0.5856,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7466,
+     "kappa": 0.6609,
+     "macro_f1": 0.682,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7219,
+     "kappa": 0.6225,
+     "macro_f1": 0.656,
+     "nights": 233
+    }
+   },
+   "n_trainable": 15052964,
+   "test": {
+    "acc": 0.877,
+    "kappa": 0.8263,
+    "macro_f1": 0.8123,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8263
+   }
+  },
+  "shhs/patch-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8813,
+     "kappa": 0.8329,
+     "macro_f1": 0.8303,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8185,
+     "kappa": 0.7417,
+     "macro_f1": 0.7427,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.6444,
+     "kappa": 0.4337,
+     "macro_f1": 0.6111,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7956,
+     "kappa": 0.7271,
+     "macro_f1": 0.7346,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7447,
+     "kappa": 0.654,
+     "macro_f1": 0.6879,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5345900,
+   "test": {
+    "acc": 0.8675,
+    "kappa": 0.8134,
+    "macro_f1": 0.7996,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8134
+   }
+  },
+  "shhs/rawcnn-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8816,
+     "kappa": 0.8347,
+     "macro_f1": 0.8335,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8455,
+     "kappa": 0.7784,
+     "macro_f1": 0.7571,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.6527,
+     "kappa": 0.4484,
+     "macro_f1": 0.647,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.798,
+     "kappa": 0.7317,
+     "macro_f1": 0.7336,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7462,
+     "kappa": 0.6572,
+     "macro_f1": 0.6898,
+     "nights": 233
+    }
+   },
+   "n_trainable": 9529292,
+   "test": {
+    "acc": 0.8705,
+    "kappa": 0.8176,
+    "macro_f1": 0.8039,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8176
+   }
+  },
+  "shhs/rawcnn-tcn-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8853,
+     "kappa": 0.8384,
+     "macro_f1": 0.8292,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8616,
+     "kappa": 0.8005,
+     "macro_f1": 0.7644,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.6555,
+     "kappa": 0.452,
+     "macro_f1": 0.6286,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7916,
+     "kappa": 0.7225,
+     "macro_f1": 0.7247,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7466,
+     "kappa": 0.6575,
+     "macro_f1": 0.6875,
+     "nights": 233
+    }
+   },
+   "n_trainable": 9424844,
+   "test": {
+    "acc": 0.8693,
+    "kappa": 0.8149,
+    "macro_f1": 0.798,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8149
+   }
+  },
+  "shhs/s4d-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.841,
+     "kappa": 0.7806,
+     "macro_f1": 0.7898,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8663,
+     "kappa": 0.8048,
+     "macro_f1": 0.7575,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5441,
+     "kappa": 0.3548,
+     "macro_f1": 0.5856,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7674,
+     "kappa": 0.6938,
+     "macro_f1": 0.7,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7132,
+     "kappa": 0.618,
+     "macro_f1": 0.6596,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2124068,
+   "test": {
+    "acc": 0.876,
+    "kappa": 0.8253,
+    "macro_f1": 0.8076,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8253
+   }
+  },
+  "shhs/s4d-s4d-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8622,
+     "kappa": 0.8086,
+     "macro_f1": 0.8113,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8627,
+     "kappa": 0.7992,
+     "macro_f1": 0.7642,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5599,
+     "kappa": 0.3487,
+     "macro_f1": 0.5892,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7566,
+     "kappa": 0.6788,
+     "macro_f1": 0.6929,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7186,
+     "kappa": 0.6241,
+     "macro_f1": 0.6632,
+     "nights": 233
+    }
+   },
+   "n_trainable": 2024228,
+   "test": {
+    "acc": 0.8763,
+    "kappa": 0.826,
+    "macro_f1": 0.8112,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.826
+   }
+  },
+  "shhs/s4d-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8441,
+     "kappa": 0.7809,
+     "macro_f1": 0.7779,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8677,
+     "kappa": 0.8048,
+     "macro_f1": 0.7521,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5887,
+     "kappa": 0.3855,
+     "macro_f1": 0.5983,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7651,
+     "kappa": 0.6863,
+     "macro_f1": 0.6887,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7359,
+     "kappa": 0.6417,
+     "macro_f1": 0.6658,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5185316,
+   "test": {
+    "acc": 0.8759,
+    "kappa": 0.8243,
+    "macro_f1": 0.7991,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8243
+   }
+  },
+  "shhs/slstm-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.7062,
+     "kappa": 0.5933,
+     "macro_f1": 0.6278,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.7482,
+     "kappa": 0.6055,
+     "macro_f1": 0.6141,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5525,
+     "kappa": 0.3552,
+     "macro_f1": 0.5823,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6659,
+     "kappa": 0.5545,
+     "macro_f1": 0.5919,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7014,
+     "kappa": 0.5883,
+     "macro_f1": 0.6307,
+     "nights": 233
+    }
+   },
+   "n_trainable": 3211028,
+   "test": {
+    "acc": 0.8772,
+    "kappa": 0.8269,
+    "macro_f1": 0.8123,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8269
+   }
+  },
+  "shhs/slstm-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8459,
+     "kappa": 0.7844,
+     "macro_f1": 0.7978,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8531,
+     "kappa": 0.7839,
+     "macro_f1": 0.7507,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.6156,
+     "kappa": 0.4145,
+     "macro_f1": 0.6093,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7736,
+     "kappa": 0.6995,
+     "macro_f1": 0.7121,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7149,
+     "kappa": 0.6156,
+     "macro_f1": 0.658,
+     "nights": 233
+    }
+   },
+   "n_trainable": 6272276,
+   "test": {
+    "acc": 0.8773,
+    "kappa": 0.8273,
+    "macro_f1": 0.8132,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8273
+   }
+  },
+  "shhs/tf-gru-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8476,
+     "kappa": 0.7863,
+     "macro_f1": 0.7905,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8623,
+     "kappa": 0.7991,
+     "macro_f1": 0.7497,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5924,
+     "kappa": 0.4039,
+     "macro_f1": 0.6053,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.7594,
+     "kappa": 0.682,
+     "macro_f1": 0.6886,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.6985,
+     "kappa": 0.5975,
+     "macro_f1": 0.6459,
+     "nights": 233
+    }
+   },
+   "n_trainable": 5268716,
+   "test": {
+    "acc": 0.8756,
+    "kappa": 0.8245,
+    "macro_f1": 0.8087,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8245
+   }
+  },
+  "shhs/tf-tf-s42": {
+   "eval_only": {
+    "ccshs": {
+     "acc": 0.8009,
+     "kappa": 0.7226,
+     "macro_f1": 0.7471,
+     "nights": 300
+    },
+    "dcsm": {
+     "acc": 0.8378,
+     "kappa": 0.7564,
+     "macro_f1": 0.7327,
+     "nights": 255
+    },
+    "dreams": {
+     "acc": 0.5831,
+     "kappa": 0.3847,
+     "macro_f1": 0.5902,
+     "nights": 18
+    },
+    "hmc": {
+     "acc": 0.6826,
+     "kappa": 0.5852,
+     "macro_f1": 0.6304,
+     "nights": 151
+    },
+    "hpap": {
+     "acc": 0.7024,
+     "kappa": 0.5981,
+     "macro_f1": 0.6518,
+     "nights": 233
+    }
+   },
+   "n_trainable": 8329964,
+   "test": {
+    "acc": 0.8764,
+    "kappa": 0.8258,
+    "macro_f1": 0.8112,
+    "n_epochs": 1407487
+   },
+   "test_per_dataset": {
+    "shhs_visit1": 0.8258
+   }
+  }
+ },
+ "revision": "a589b783fb1db127a673c8d67e649637d6a54db7"
+}

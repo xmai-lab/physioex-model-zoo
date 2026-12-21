@@ -1,0 +1,37 @@
+name: Publish
+
+# Builds the wheel and the sdist and uploads them to PyPI on a v* tag.
+# Uses PyPI trusted publishing (OIDC): the publisher is registered on PyPI for this repository,
+# workflow publish.yml and environment pypi. PyPI rejects direct git dependencies: the guard below
+# stops the upload if one comes back.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Check the tag matches the version
+        run: |
+          v=$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != v$v"; exit 1; }
+      - name: Refuse a git dependency
+        run: |
+          if grep -q 'physioex @ git+' pyproject.toml; then
+            echo "::error::physioex is still pinned to git; switch to physioex>=2.2,<3 first"
+            exit 1
+          fi
+      - name: Build
+        run: uv build
+      - name: Upload to PyPI
+        run: uv publish --trusted-publishing always

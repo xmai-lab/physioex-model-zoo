@@ -1,0 +1,369 @@
+# ruff: noqa
+# fmt: off
+"""Single-channel member of the model zoo of the multimodal framework (xmai-lab/sleep-mechinterp#38, #39).
+
+``ZooChannel(modality, epoch, seq)`` follows the block API of ``ChannelNet`` (stem / epoch_block / pool / seq_start /
+seq_block / head), so ``MultiChannelNet``, the trainers, eval_ood and the explanation tools use it unchanged. Every
+member has dim 128, 4 epoch blocks over the 29 frames of an epoch (2-s window, 1-s hop: the STFT grid), attention
+pooling + LayerNorm (as ChannelNet), 4 sequence blocks, a linear head; every block output ends in a LayerNorm.
+Exposed sites: F (input record), L1..L4, e, G1..G4.
+
+Epoch encoders (``epoch``):
+
+    lstm    STFT + filterbank, fixed dB scale  -> BiLSTM x4                (ChannelNet)
+    tf      STFT bins 1..128, fixed dB scale   -> PE + Transformer x4      (SleepTransformer epoch encoder)
+    s4d / mamba / mlstm / slstm
+            STFT + filterbank, fixed dB scale  -> Linear(nfilt, 128) -> block x4
+    rawcnn  raw_scale -> multi-scale Conv1d (0.5 / 1 / 4 s) -> 2-s / 1-s framing conv -> dilated ConvBlock x4 (1,2,4,8)
+    patch   raw_scale -> 2-s patches, 1-s hop -> Linear(200, 128) + PE -> Transformer x4
+    rawcnnbp / patchbp
+            as rawcnn / patch, but the epoch is first band-limited to the band the STFT encoders read (EEG/EOG
+            0.39-32.0 Hz, EMG 10.2-44.9 Hz: FFT mask over the 3000-sample epoch, DC removed). Control of the raw
+            encoders: same input band as the spectral front-end, raw waveform otherwise (xmai-lab/sleep-mechinterp#41)
+
+Sequence encoders (``seq``): gru (ChannelNet), tf (PE + Transformer), s4d, mamba, mlstm, slstm, tcn (ConvBlock with
+dilations 1, 2, 4, 8: receptive field 31 epochs). ``ZooChannel(m, "lstm", "gru")`` has the layer structure of
+``ChannelNet(m)``.
+
+One dropout (the protocol's) is used by every block: the framework parameters are the same for all members.
+
+Ported verbatim from physioex branch ``39-zoo`` (commit 5e2f1c2); only the imports changed.
+"""
+
+from __future__ import annotations
+
+from typing import Dict, Optional
+
+import torch
+from torch import nn
+
+from physioex_zoo.layers import SingleChannelStager
+from physioex_zoo.blocks import (EPS, FREQS, MODALITY, ConvBlock, DeformableFilterbank, MambaBlock, MLSTMBlock,
+                                 PatchStem, RawMultiScaleStem, RNNBlock, S4DBlock, SLSTMBlock, SpectralFrontend,
+                                 SplitRNN, StaticFilterbank, TransformerBlock, filter_edges, raw_scale, scale_db)
+from physioex_zoo.layers import AttentionLayer, PositionalEncoding, SleepTransformer
+
+EPOCH_ENCODERS = ("lstm", "tf", "s4d", "mamba", "mlstm", "slstm", "rawcnn", "patch", "rawcnnbp", "patchbp")
+RAW_BAND = {"EEG": (0.39, 32.0), "EOG": (0.39, 32.0), "EMG": (10.2, 44.9)}
+SEQ_ENCODERS = ("gru", "tf", "s4d", "mamba", "mlstm", "slstm", "tcn")
+TF_BINS = slice(1, 129)
+DILATIONS = (1, 2, 4, 8)
+
+
+def make_block(kind: str, i: int, d: int, d_in: int, dropout: float) -> nn.Module:
+    if kind in ("lstm", "gru"):
+        return RNNBlock(kind, d_in if i == 0 else d, d)
+    if kind in ("tf", "patch", "patchbp"):
+        return TransformerBlock(d, dropout=dropout)
+    if kind == "s4d":
+        return S4DBlock(d, dropout=dropout)
+    if kind == "mamba":
+        return MambaBlock(d, dropout=dropout)
+    if kind == "mlstm":
+        return MLSTMBlock(d, dropout=dropout)
+    if kind == "slstm":
+        return SLSTMBlock(d, dropout=dropout)
+    if kind in ("rawcnn", "rawcnnbp", "tcn"):
+        return ConvBlock(d, DILATIONS[i], dropout=dropout)
+    raise ValueError(kind)
+
+
+class ZooChannel(SingleChannelStager, nn.Module):
+    """forward(x (B, L, 3000), offset_db (B,) or None) -> (logits (B, L, 5), out)."""
+
+    def __init__(self, modality: str = "EEG", epoch: str = "lstm", seq: str = "gru", n_classes: int = 5,
+                 d: int = 128, n_epoch: int = 4, n_seq: int = 4, attention: int = 32, dropout: float = 0.0):
+        super().__init__()
+        assert epoch in EPOCH_ENCODERS and seq in SEQ_ENCODERS, (epoch, seq)
+        self.modality, self.epoch_kind, self.seq_kind, self.d = modality, epoch, seq, d
+        cfg = MODALITY[modality]
+        d_in = d
+        if epoch in ("lstm", "s4d", "mamba", "mlstm", "slstm"):
+            self.bins = cfg["bins"]
+            freqs = FREQS[self.bins]
+            edges = filter_edges(cfg["spacing"], cfg["nfilt"], float(freqs[0]), float(freqs[-1]))
+            self.frontend = SpectralFrontend()
+            self.filterbank = StaticFilterbank(freqs, edges)
+            if epoch == "lstm":
+                d_in = cfg["nfilt"]                       # the first BiLSTM reads the band powers (ChannelNet)
+            else:
+                self.in_proj = nn.Linear(cfg["nfilt"], d)
+        elif epoch == "tf":
+            self.frontend = SpectralFrontend()
+            self.pe_epoch = PositionalEncoding(d)
+        elif epoch in ("rawcnn", "rawcnnbp"):
+            self.raw_stem = RawMultiScaleStem(d)
+        else:                                              # patch
+            self.raw_stem = PatchStem(d)
+            self.pe_epoch = PositionalEncoding(d)
+        if epoch.endswith("bp"):
+            f = torch.fft.rfftfreq(3000, d=1 / 100.0)
+            lo, hi = RAW_BAND[modality]
+            self.register_buffer("band_mask", ((f >= lo) & (f <= hi)).float(), persistent=False)
+        self.epoch_blocks = nn.ModuleList(make_block(epoch, i, d, d_in, dropout) for i in range(n_epoch))
+        self.attention = AttentionLayer(d, attention)
+        self.e_norm = nn.LayerNorm(d)
+        if seq == "tf":
+            self.pe_seq = PositionalEncoding(d)
+        self.seq_blocks = nn.ModuleList(make_block(seq, i, d, d, dropout) for i in range(n_seq))
+        self.drop = nn.Dropout(dropout)
+        self.clf = nn.Linear(d, n_classes)
+
+    # --- block API ---------------------------------------------------------------------------------------------
+    @property
+    def n_epoch_blocks(self) -> int:
+        return len(self.epoch_blocks)
+
+    @property
+    def n_seq_blocks(self) -> int:
+        return len(self.seq_blocks)
+
+    @property
+    def dim(self) -> int:
+        return self.d
+
+    def stem(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        """(B, L, 3000) -> (frame features (B*L, 29, d_in), input record (B, L, 29, ·))."""
+        B, L, _ = x.shape
+        k = self.epoch_kind
+        if k in ("rawcnn", "patch", "rawcnnbp", "patchbp"):
+            if k.endswith("bp"):                                           # band-limit as the STFT front-end
+                x = torch.fft.irfft(torch.fft.rfft(x, dim=-1) * self.band_mask, n=x.shape[-1], dim=-1)
+            xr = raw_scale(x, offset_db)                                   # (B, L, 3000) in [-1, 1]
+            h = self.raw_stem(xr.reshape(B * L, -1))                       # (B*L, 29, d)
+            if k in ("patch", "patchbp"):
+                h = self.pe_epoch(h)
+            return h, xr.unfold(-1, 200, 100)                              # record: the scaled raw frames
+        off = None if offset_db is None else offset_db.view(B, 1, 1, 1)
+        if k == "tf":
+            xs = scale_db(self.frontend(x)[..., TF_BINS], off)
+            return self.pe_epoch(xs.reshape(B * L, xs.shape[2], -1)), xs
+        P = self.frontend(x)[..., self.bins]
+        xs = scale_db(self.filterbank(P), off)
+        h = xs.reshape(B * L, xs.shape[2], -1)
+        if k != "lstm":
+            h = self.in_proj(h)
+        return h, xs
+
+    def epoch_block(self, i: int, h: torch.Tensor):
+        return self.epoch_blocks[i](h)
+
+    def drop_epoch(self, h):
+        return self.drop(h)
+
+    def pool(self, h: torch.Tensor, B: int, L: int):
+        em, alpha = self.attention(h, r_alphas=True)
+        return self.e_norm(em).view(B, L, -1), alpha.view(B, L, -1)
+
+    def drop_e(self, e):
+        return self.drop(e)
+
+    def seq_start(self, e):
+        return self.pe_seq(e) if self.seq_kind == "tf" else e
+
+    def seq_block(self, i: int, q: torch.Tensor):
+        return self.seq_blocks[i](q)
+
+    def drop_seq(self, q):
+        return self.drop(q)
+
+    def head(self, q):
+        return self.clf(q)
+
+    # --- forward -----------------------------------------------------------------------------------------------
+    def forward(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        B, L, _ = x.shape
+        out: Dict[str, torch.Tensor] = {}
+        h, out["F"] = self.stem(x, offset_db)
+        for i in range(self.n_epoch_blocks):
+            h, raw = self.epoch_block(i, h)
+            out[f"L{i + 1}"] = h
+            if raw is not None:
+                out[f"L{i + 1}_raw"] = raw
+            h = self.drop_epoch(h)
+        e, out["alpha"] = self.pool(h, B, L)
+        out["e"] = e
+        q = self.seq_start(self.drop_e(e))
+        for i in range(self.n_seq_blocks):
+            q, raw = self.seq_block(i, q)
+            out[f"G{i + 1}"] = q
+            if raw is not None:
+                out[f"G{i + 1}_raw"] = raw
+            q = self.drop_seq(q)
+        out["q"] = out[f"G{self.n_seq_blocks}"]
+        logits = self.head(q)
+        out["logits"] = logits
+        return logits, out
+
+
+# ============================================================ from physioex.models.seqsleepnet_clean (5e2f1c2)
+class ChannelNet(SingleChannelStager, nn.Module):
+    """Single-channel corrected SeqSleepNet. forward(x (B, L, 3000), offset_db (B,) or None) -> (logits, out)."""
+
+    def __init__(self, modality: str = "EEG", deformable: bool = False, n_classes: int = 5, hidden1: int = 64,
+                 layers1: int = 4, attention: int = 32, hidden2: int = 64, layers2: int = 4, dropout: float = 0.0):
+        super().__init__()
+        cfg = MODALITY[modality]
+        self.modality, self.bins = modality, cfg["bins"]
+        freqs = FREQS[self.bins]
+        edges = filter_edges(cfg["spacing"], cfg["nfilt"], float(freqs[0]), float(freqs[-1]))
+        self.frontend = SpectralFrontend()
+        self.filterbank = (DeformableFilterbank if deformable else StaticFilterbank)(freqs, edges)
+        self.epoch_rnn = SplitRNN("lstm", cfg["nfilt"], hidden1, layers1, "L", dropout)
+        self.attention = AttentionLayer(2 * hidden1, attention)
+        self.e_norm = nn.LayerNorm(2 * hidden1)
+        self.e_drop = nn.Dropout(dropout)
+        self.seq_rnn = SplitRNN("gru", 2 * hidden1, hidden2, layers2, "G", dropout)
+        self.clf = nn.Linear(2 * hidden2, n_classes)
+
+    def forward(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        B, L, _ = x.shape
+        out: Dict[str, torch.Tensor] = {}
+        P = self.frontend(x)[..., self.bins]                        # (B, L, 29, n_bins)
+        off = None if offset_db is None else offset_db.view(B, 1, 1, 1)
+        xlog = scale_db(P, off)                                     # scaled bins (deformable shift input)
+        s = self.filterbank(P, xlog)                                # band power (B, L, 29, nfilt)
+        xs = scale_db(s, off)
+        out["F"] = xs
+        h = self.epoch_rnn(xs.reshape(B * L, xs.shape[2], -1), out)
+        e, alpha = self.attention(h, r_alphas=True)
+        out["alpha"] = alpha.view(B, L, -1)
+        e = self.e_norm(e).view(B, L, -1)
+        out["e"] = e
+        q = self.seq_rnn(self.e_drop(e), out)
+        out["q"] = q
+        logits = self.clf(q)
+        out["logits"] = logits
+        return logits, out
+
+    # --- block API: the steps of forward, one at a time, for the multimodal lockstep model (channelnet_mm) -------
+    # Shared with SleepTransformerChannel (sleeptransformer_clean.py); no parameters, so state_dicts are unchanged.
+    @property
+    def n_epoch_blocks(self) -> int:
+        return len(self.epoch_rnn.rnns)
+
+    @property
+    def n_seq_blocks(self) -> int:
+        return len(self.seq_rnn.rnns)
+
+    @property
+    def dim(self) -> int:
+        return self.clf.in_features
+
+    def stem(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        """(B, L, 3000) -> (frame features (B*L, 29, nfilt), input record (B, L, 29, nfilt))."""
+        B, L, _ = x.shape
+        P = self.frontend(x)[..., self.bins]
+        off = None if offset_db is None else offset_db.view(B, 1, 1, 1)
+        xs = scale_db(self.filterbank(P, scale_db(P, off)), off)
+        return xs.reshape(B * L, xs.shape[2], -1), xs
+
+    def epoch_block(self, i: int, h: torch.Tensor):
+        """Epoch-encoder block i -> (output after LayerNorm, raw output before it)."""
+        raw, _ = self.epoch_rnn.rnns[i](h)
+        return self.epoch_rnn.norms[i](raw), raw
+
+    def drop_epoch(self, h):
+        return self.epoch_rnn.drop(h)
+
+    def pool(self, h: torch.Tensor, B: int, L: int):
+        """(B*L, 29, d) -> (epoch embedding (B, L, d), attention weights (B, L, 29))."""
+        em, alpha = self.attention(h, r_alphas=True)
+        return self.e_norm(em).view(B, L, -1), alpha.view(B, L, -1)
+
+    def drop_e(self, e):
+        return self.e_drop(e)
+
+    def seq_start(self, e):
+        return e
+
+    def seq_block(self, i: int, q: torch.Tensor):
+        raw, _ = self.seq_rnn.rnns[i](q)
+        return self.seq_rnn.norms[i](raw), raw
+
+    def drop_seq(self, q):
+        return self.seq_rnn.drop(q)
+
+    def head(self, q):
+        return self.clf(q)
+
+
+# ======================================================== from physioex.models.sleeptransformer_clean (5e2f1c2)
+BINS = slice(1, 129)                       # paper: 0-th bin excluded, F = 128
+
+
+class SleepTransformerChannel(SingleChannelStager, nn.Module):
+    """forward(x (B, L, 3000), offset_db (B,) or None) -> (logits (B, L, 5), out)."""
+
+    def __init__(self, modality: str = "EEG", n_classes: int = 5, dropout: float = 0.1):
+        super().__init__()
+        self.modality = modality
+        self.frontend = SpectralFrontend()
+        self.net = SleepTransformer(n_classes=n_classes, in_chan=1, dropout=dropout)
+
+    # --- block API ---------------------------------------------------------------------------------------------
+    @property
+    def n_epoch_blocks(self) -> int:
+        return len(self.net.epoch_encoder.encoder.layers)
+
+    @property
+    def n_seq_blocks(self) -> int:
+        return len(self.net.sequence_encoder.encoder.layers)
+
+    @property
+    def dim(self) -> int:
+        return self.net.d_model
+
+    def stem(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        """(B, L, 3000) -> (frame tokens with positional encoding (B*L, 29, 128), scaled input (B, L, 29, 128))."""
+        B, L, _ = x.shape
+        P = self.frontend(x)[..., BINS]
+        off = None if offset_db is None else offset_db.view(B, 1, 1, 1)
+        xs = scale_db(P, off)
+        return self.net.epoch_encoder.pe(xs.reshape(B * L, xs.shape[2], -1)), xs
+
+    def epoch_block(self, i: int, h: torch.Tensor):
+        return self.net.epoch_encoder.encoder.layers[i](h), None
+
+    def drop_epoch(self, h):
+        return h
+
+    def pool(self, h: torch.Tensor, B: int, L: int):
+        att = self.net.epoch_encoder.attention_pool.attention
+        w = torch.softmax(att(h), dim=1)                                   # (B*L, 29, 1), as AttentionPooling
+        return (h * w).sum(1).view(B, L, -1), w.view(B, L, -1)
+
+    def drop_e(self, e):
+        return e
+
+    def seq_start(self, e):
+        return self.net.sequence_encoder.pe(e)
+
+    def seq_block(self, i: int, q: torch.Tensor):
+        return self.net.sequence_encoder.encoder.layers[i](q), None
+
+    def drop_seq(self, q):
+        return q
+
+    def head(self, q: torch.Tensor):
+        B, L, D = q.shape
+        return self.net.classifier(q.reshape(B * L, D)).view(B, L, -1)
+
+    # --- forward -----------------------------------------------------------------------------------------------
+    def forward(self, x: torch.Tensor, offset_db: Optional[torch.Tensor] = None):
+        B, L, _ = x.shape
+        out: Dict[str, torch.Tensor] = {}
+        h, out["F"] = self.stem(x, offset_db)
+        for i in range(self.n_epoch_blocks):
+            h, _ = self.epoch_block(i, h)
+            out[f"L{i + 1}"] = h
+        e, out["alpha"] = self.pool(h, B, L)
+        out["e"] = e
+        q = self.seq_start(e)
+        for i in range(self.n_seq_blocks):
+            q, _ = self.seq_block(i, q)
+            out[f"G{i + 1}"] = q
+        out["q"] = q
+        logits = self.head(q)
+        out["logits"] = logits
+        return logits, out

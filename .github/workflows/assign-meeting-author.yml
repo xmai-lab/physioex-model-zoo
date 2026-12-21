@@ -1,0 +1,23 @@
+# Assigns every Meeting agenda issue to the person who opened it,
+# so it shows up under the right student in the board's "Meetings" and "By Person" views.
+name: Assign meeting author
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    if: contains(github.event.issue.labels.*.name, 'meeting') && github.event.issue.assignees[0] == null
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign the author
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: gh issue edit "$NUMBER" --repo "$REPO" --add-assignee "$AUTHOR"

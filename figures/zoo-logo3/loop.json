@@ -1,0 +1,61 @@
+{
+ "name": "zoo-logo3",
+ "kind": "plot",
+ "pass": true,
+ "status": "pass",
+ "rounds": 1,
+ "history": [
+  {
+   "round": 1,
+   "models": {
+    "coder": "sonnet",
+    "reviewer": "sonnet"
+   },
+   "at": "10:39:18",
+   "gate": {
+    "coverage": 1.0,
+    "per_critic": {
+     "R1": 1.0,
+     "R2": 1.0,
+     "R3": 0.5,
+     "R4": 1.0
+    },
+    "misread": 0,
+    "misread_weak": 0,
+    "strip_coverage": 1.0,
+    "strip_gap": 0.0,
+    "budget_ok": true,
+    "text_flags": [],
+    "unbacked": [],
+    "pass": true,
+    "reason": ""
+   },
+   "plan": "No change. Every reader describes the banner as a curved green band with a brown outline and white 'MODEL ZOO' lettering running along the bottom of the round badge. None describes it as a bracket or as sticking out past the sides, and the text stays readable. The kiwi is recognised as a kiwi-like bird in three of four reports (R3 could not name the species), and 'unchanged' cannot be judged by readers who never saw the original. Keep round_logo() as it is, keeping the pixel assert and the new banner-extent assert, both printing as required. Not shown by the figure: the word 'physioex' and the physioex project identity, since this is a logo and the spec adds no text for it. Do not add any.",
+   "cost_usd": 0.2512
+  }
+ ],
+ "cost_usd": 0.2512,
+ "gate": {
+  "coverage": 1.0,
+  "per_critic": {
+   "R1": 1.0,
+   "R2": 1.0,
+   "R3": 0.5,
+   "R4": 1.0
+  },
+  "misread": 0,
+  "misread_weak": 0,
+  "strip_coverage": 1.0,
+  "strip_gap": 0.0,
+  "budget_ok": true,
+  "text_flags": [],
+  "unbacked": [],
+  "pass": true,
+  "reason": ""
+ },
+ "reason": "",
+ "exports": [
+  "/mnt/data/guido/Code/.worktrees/physioex-model-zoo/14-release-candidate-1-0-0-integration-bran/docs/_static/logo/logo.png"
+ ],
+ "finished": "2026-12-21T10:40:44"
+}

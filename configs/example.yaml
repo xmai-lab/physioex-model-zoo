@@ -1,0 +1,10 @@
+# One config per Experiment issue. Copy this file and name it after the experiment.
+seed: 0
+data:
+  root: /path/on/the/cluster   # where the data lives; never copied into the repo
+  split: split_v1              # name or file of the train/val/test split
+model:
+  name: baseline
+train:
+  epochs: 10
+  batch_size: 16

@@ -1,0 +1,172 @@
+{
+  "v1_loader": "physioex 5e2f1c2 physioex/data/clean_cache.py",
+  "v2_profile": "clean",
+  "seq_len": 21,
+  "random_offset_seq_len": 20,
+  "datasets": {
+    "mass": {
+      "EEG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 5813,
+        "masked_epochs": 12,
+        "seq": {
+          "n": 279,
+          "x_equal": 279,
+          "y_equal": 279,
+          "off_equal": 279,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 296,
+          "x_equal": 296,
+          "y_equal": 296,
+          "off_equal": 296,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          0.0
+        ],
+        "failures": 0
+      },
+      "EOG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 5813,
+        "masked_epochs": 12,
+        "seq": {
+          "n": 279,
+          "x_equal": 279,
+          "y_equal": 279,
+          "off_equal": 279,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 296,
+          "x_equal": 296,
+          "y_equal": 296,
+          "off_equal": 296,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          0.0
+        ],
+        "failures": 0
+      },
+      "EMG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 5813,
+        "masked_epochs": 12,
+        "seq": {
+          "n": 279,
+          "x_equal": 279,
+          "y_equal": 279,
+          "off_equal": 279,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 296,
+          "x_equal": 296,
+          "y_equal": 296,
+          "off_equal": 296,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          1.303338,
+          3.521825
+        ],
+        "failures": 0
+      }
+    },
+    "shhs1": {
+      "EEG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 4819,
+        "masked_epochs": 0,
+        "seq": {
+          "n": 232,
+          "x_equal": 232,
+          "y_equal": 232,
+          "off_equal": 232,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 246,
+          "x_equal": 246,
+          "y_equal": 246,
+          "off_equal": 246,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          0.0
+        ],
+        "failures": 0
+      },
+      "EOG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 4819,
+        "masked_epochs": 0,
+        "seq": {
+          "n": 232,
+          "x_equal": 232,
+          "y_equal": 232,
+          "off_equal": 232,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 246,
+          "x_equal": 246,
+          "y_equal": 246,
+          "off_equal": 246,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          0.0
+        ],
+        "failures": 0
+      },
+      "EMG": {
+        "nights": 5,
+        "nights_equal": 5,
+        "epochs": 4804,
+        "masked_epochs": 29,
+        "seq": {
+          "n": 230,
+          "x_equal": 230,
+          "y_equal": 230,
+          "off_equal": 230,
+          "max_abs_diff": 0.0
+        },
+        "rand_seq": {
+          "n": 244,
+          "x_equal": 244,
+          "y_equal": 244,
+          "off_equal": 244,
+          "max_abs_diff": 0.0
+        },
+        "offset_db": [
+          1.180993
+        ],
+        "failures": 0
+      }
+    }
+  },
+  "resample_night_vs_to_100hz": {
+    "mass": {
+      "samples": 17439000,
+      "differing": 7750750,
+      "max_abs_diff": 53.234375
+    },
+    "shhs1": {
+      "samples": 14412000,
+      "differing": 3694,
+      "max_abs_diff": 0.015625
+    }
+  },
+  "v1_files_checked": 36,
+  "v1_files_changed": 0,
+  "all_equal": true
+}

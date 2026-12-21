@@ -1,0 +1,15 @@
+{
+  "_comment": "Provenance of the cache v2 'clean' profiles the zoo was trained on (converted from the v1 caches the training read, same pipe hash 702cb90947921189). Copied from the profiles' index.json (no paths, no subjects); scripts/make_configs.py turns it into the per-channel channel_spec hashes with physioex.data.cache_v2.channel_spec.",
+  "trainsets": {
+    "mass": ["mass_ss01", "mass_ss02", "mass_ss03", "mass_ss04", "mass_ss05"],
+    "shhs": ["shhs_visit1"]
+  },
+  "provenance": {
+    "mass_ss01": {"cleaner_spec": "NightCleaner:0e906d073fdb", "dtype": "float16", "epoch_sec": 30.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"]},
+    "mass_ss02": {"cleaner_spec": "NightCleaner:0e906d073fdb", "dtype": "float16", "epoch_sec": 20.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"], "row_origin_sec": 20.0, "row_sec": 30.0},
+    "mass_ss03": {"cleaner_spec": "NightCleaner:0e906d073fdb", "dtype": "float16", "epoch_sec": 30.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"]},
+    "mass_ss04": {"cleaner_spec": "NightCleaner:0e906d073fdb", "dtype": "float16", "epoch_sec": 20.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"], "row_origin_sec": 20.0, "row_sec": 30.0},
+    "mass_ss05": {"cleaner_spec": "NightCleaner:0e906d073fdb", "dtype": "float16", "epoch_sec": 20.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"], "row_origin_sec": 20.0, "row_sec": 30.0},
+    "shhs_visit1": {"cleaner_spec": "NightCleaner:aa073155206d", "dtype": "float16", "epoch_sec": 30.0, "labels_revision": 1, "night_margin_sec": 1800.0, "pipe_hash": "702cb90947921189", "pipe_spec": ["NanToZero()", "RobustScale(clip=20,eps=1e-06,k=1.349)"]}
+  }
+}
